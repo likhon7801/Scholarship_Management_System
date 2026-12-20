@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'C:\Users\Asus\Desktop\ScholarshipHub-.net-framework-hanif\ScholarshipHub\Models\ScholarshipHubModel.edmx'. 
+﻿// T4 code generation is enabled for model 'C:\Users\Asus\Downloads\Scholarship_Management_System-updated\Scholarship_Management_System-master\ScholarshipHub\Models\ScholarshipHubModel.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.

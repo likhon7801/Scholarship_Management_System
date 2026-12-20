@@ -14,7 +14,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ScholarshipHub</RootNamespace>
     <AssemblyName>ScholarshipHub</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <UseIISExpress>true</UseIISExpress>
     <Use64BitIISExpress />
     <IISExpressSSLPort>44311</IISExpressSSLPort>
@@ -24,6 +24,7 @@
     <UseGlobalApplicationHostFile />
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -59,10 +60,6 @@
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Web.Extensions" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml" />
@@ -121,6 +118,10 @@
     <Compile Include="Controllers\RegistrationController.cs" />
     <Compile Include="Controllers\UniversityController.cs" />
     <Compile Include="Controllers\UniversityOfferController.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Filters\RoleAuthorizeAttribute.cs" />
+    <Compile Include="Helpers\FileHelper.cs" />
+    <Compile Include="Models\ModelValidation.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -198,9 +199,19 @@
     </Content>
     <None Include="packages.config" />
     <Content Include="Views\Login\Login.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_AuthLayout.cshtml" />
+    <Content Include="Views\Shared\_Alerts.cshtml" />
+    <Content Include="Views\Shared\_Scripts.cshtml" />
+    <Content Include="Views\OrganisationOffer\_OfferForm.cshtml" />
+    <Content Include="Content\site.css" />
+    <Content Include="Media\Files\.gitkeep" />
+    <Content Include="Media\Images\.gitkeep" />
     <Content Include="Views\Login\RegistrationChoice.cshtml" />
     <Content Include="Views\UniversityOffer\Create.cshtml" />
     <Content Include="Views\University\Create.cshtml" />
+    <Content Include="Views\University\Index.cshtml" />
     <Content Include="Views\Registration\OrganizationRegistration.cshtml" />
     <Content Include="Views\Organisation\Index.cshtml" />
     <Content Include="Views\Organisation\Profile.cshtml" />
@@ -208,7 +219,6 @@
     <Content Include="Views\Organisation\Address.cshtml" />
     <Content Include="Views\Organisation\Attachment.cshtml" />
     <Content Include="Views\Organisation\Password.cshtml" />
-    <Content Include="Views\Organisation\Offer.cshtml" />
     <Content Include="Views\OrganisationOffer\Offer.cshtml" />
     <Content Include="Views\OrganisationOffer\Offerlist.cshtml" />
     <Content Include="Views\OrganisationOffer\Edit.cshtml" />
@@ -237,8 +247,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Media\Files\" />
-    <Folder Include="Media\Images\" />
     <Folder Include="Organization\Approval\" />
     <Folder Include="Organization\Information\" />
     <Folder Include="Views\Logout\" />

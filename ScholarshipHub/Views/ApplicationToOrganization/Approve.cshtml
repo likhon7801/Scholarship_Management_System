@@ -1,70 +1,26 @@
 ﻿@model ScholarshipHub.Models.ApplicationsToOrganization
-
 @{
-    Layout = null;
+    ViewBag.Title = "Approve application";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Approve</title>
-</head>
-<body>
-    <h3>Are you sure you want to Approve this?</h3>
-    <div>
-        <h4>ApplicationsToOrganization</h4>
-        <hr />
-        <dl class="dl-horizontal">
-            <dt>
-                @Html.DisplayNameFor(model => model.Student.Name)
-            </dt>
-
-            <dd>
-                @Html.DisplayFor(model => model.Student.Name)
-            </dd>
-
-            <dt>
-                @Html.DisplayNameFor(model => model.Motivation)
-            </dt>
-
-            <dd>
-                @Html.DisplayFor(model => model.Motivation)
-            </dd>
-
-            <dt>
-                @Html.DisplayNameFor(model => model.StudentBio)
-            </dt>
-
-            <dd>
-                @Html.DisplayFor(model => model.StudentBio)
-            </dd>
-
-
-
-            <dt>
-                @Html.DisplayNameFor(model => model.OrganizationOffer.title)
-            </dt>
-
-            <dd>
-                @Html.DisplayFor(model => model.OrganizationOffer.title)
-            </dd>
-
-
-
-        </dl>
-
-        @using (Html.BeginForm())
-        {
-            @Html.AntiForgeryToken()
-
-            <div class="form-actions no-color">
-                <input type="submit" value="Approve" class="btn btn-default" /> |
-                @Html.ActionLink("Back to List", "StudentApplication")
-            </div>
-        }
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="card border-success">
+        <div class="card-header py-3 text-success"><i class="bi bi-check-circle me-2"></i>Approve application</div>
+        <div class="card-body p-4">
+            <div class="alert alert-info"><i class="bi bi-info-circle me-1"></i>Approving uses one seat of this scholarship (seats left: @Model.OrganizationOffer.totalseat).</div>
+            <dl class="row detail-list">
+                <dt class="col-sm-4">Student</dt><dd class="col-sm-8">@Model.Student.Name</dd>
+                <dt class="col-sm-4">Scholarship</dt><dd class="col-sm-8">@Model.OrganizationOffer.title</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Motivation)</dt><dd class="col-sm-8">@Model.Motivation</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.StudentBio)</dt><dd class="col-sm-8">@Model.StudentBio</dd>
+            </dl>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success"><i class="bi bi-check-circle me-1"></i>Approve</button>
+        <a class="btn btn-outline-secondary" href="@Url.Action("StudentApplication")">Back to list</a>
     </div>
-    <h5>@TempData["error"]</h5>
-</body>
-</html>
+}
+        </div>
+    </div>
+</div></div>

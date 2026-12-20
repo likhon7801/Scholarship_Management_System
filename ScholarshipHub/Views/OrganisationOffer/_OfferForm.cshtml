@@ -1,0 +1,39 @@
+﻿@model ScholarshipHub.Models.OrganizationOffer
+@Html.HiddenFor(m => m.id)
+<div class="row g-3">
+    <div class="col-md-12">
+        @Html.LabelFor(m => m.title, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.title, new { @class = "form-control", maxlength = 50, placeholder = "e.g. Merit Scholarship 2027" })
+        @Html.ValidationMessageFor(m => m.title, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-6">
+        @Html.LabelFor(m => m.degree, new { @class = "form-label" })
+        @Html.DropDownListFor(m => m.degree, new SelectList(new[] { "BCS Degree", "Master Degree", "PHD Degree" }, Model.degree), "-- Select --", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.degree, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-6">
+        @Html.LabelFor(m => m.universityName, new { @class = "form-label" })
+        @Html.DropDownListFor(m => m.universityName, new SelectList(new[] { "University of Oxford", "University of Cambridge", "The Open University", "The University of Edinburgh", "The University of Manchester", "University of Leeds" }, Model.universityName), "-- Select --", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.universityName, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-6">
+        @Html.LabelFor(m => m.startdate, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.startdate, new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(m => m.startdate, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-6">
+        @Html.LabelFor(m => m.deadline, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.deadline, new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(m => m.deadline, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-6">
+        @Html.LabelFor(m => m.percentage, new { @class = "form-label" })
+        @Html.DropDownListFor(m => m.percentage, new SelectList(new[] { "20%", "40%", "60%", "80%", "100%" }, Model.percentage), "-- Select --", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.percentage, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-6">
+        @Html.LabelFor(m => m.totalseat, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.totalseat, new { @class = "form-control", maxlength = 6, placeholder = "Number of seats", type = "number" })
+        @Html.ValidationMessageFor(m => m.totalseat, "", new { @class = "text-danger small" })
+    </div>
+</div>

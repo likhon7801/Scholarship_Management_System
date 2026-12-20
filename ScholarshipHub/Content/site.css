@@ -1,0 +1,24 @@
+:root { --sh-primary: #4f46e5; --sh-primary-dark: #3730a3; }
+body { background: #f4f6fb; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.navbar-brand { font-weight: 700; letter-spacing: .2px; }
+.navbar { background: linear-gradient(90deg, var(--sh-primary-dark), var(--sh-primary)); }
+.card { border: 0; border-radius: 1rem; box-shadow: 0 6px 24px rgba(30, 41, 59, .08); }
+.card-header { background: transparent; border-bottom: 1px solid #eef0f6; font-weight: 600; }
+.btn-primary { background-color: var(--sh-primary); border-color: var(--sh-primary); }
+.btn-primary:hover, .btn-primary:focus { background-color: var(--sh-primary-dark); border-color: var(--sh-primary-dark); }
+.page-title { font-weight: 700; margin-bottom: 1.25rem; }
+.stat-card .display-6 { font-weight: 700; color: var(--sh-primary); }
+.auth-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #818cf8 100%); padding: 2rem 1rem; }
+.auth-card { width: 100%; max-width: 440px; }
+.auth-card.wide { max-width: 860px; }
+.table thead th { background: #f8f9fd; font-weight: 600; white-space: nowrap; }
+.detail-list dt { color: #6b7280; font-weight: 500; }
+/* ASP.NET MVC validation helpers mapped to Bootstrap */
+.validation-summary-valid, .field-validation-valid { display: none; }
+.validation-summary-errors { background: #fdecec; border: 1px solid #f5c2c7; color: #842029; border-radius: .5rem; padding: .75rem 1rem; margin-bottom: 1rem; }
+.validation-summary-errors ul { margin: 0; padding-left: 1.2rem; }
+.field-validation-error { color: #dc3545; font-size: .875em; display: block; margin-top: .25rem; }
+.input-validation-error { border-color: #dc3545 !important; }
+footer { color: #6b7280; font-size: .875rem; }

@@ -1,129 +1,174 @@
-﻿using ScholarshipHub.Interfaces;
+using ScholarshipHub.Filters;
+using ScholarshipHub.Interfaces;
 using ScholarshipHub.Models;
 using ScholarshipHub.Repository;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 
 namespace ScholarshipHub.Controllers
 {
-    public class OrganizationMassageController : Controller
+    [RoleAuthorize(3)]
+    public class OrganizationMassageController : BaseController
     {
         IOrgMessegeRepository massRepo = new OrgMessegeRepository();
+
+        // A message may be opened by its sender or its recipient only.
+        private Messege GetVisible(int id, bool inbox)
+        {
+            var m = massRepo.Get(id);
+            var email = CurrentEmail();
+            if (m == null || email == null) return null;
+            var allowed = inbox ? m.ToUser == email : m.FromUser == email;
+            return allowed ? m : null;
+        }
+
         [HttpGet]
         public ActionResult Index()
         {
             return View();
         }
 
-
         [HttpGet]
         public ActionResult Compose()
         {
-            return View();
+            return View(new Messege());
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Compose(Messege messege)
         {
-            try
-            {
-                massRepo.Insert(messege);
-                return RedirectToAction("Index");
-            }
-            catch
-            {
-                TempData["error"] = "Some Field is Blank!";
-
-                return RedirectToAction("Compose");
-            }
-            
+            return Send(messege, "Compose", "SentEmail");
         }
+
         [HttpGet]
         public ActionResult ViewEmail()
         {
-            try
-            {
-                string email = Session["Email"].ToString();
-
-                return View(massRepo.GetMessege(email));
-            }
-            catch
-            {
-                return RedirectToAction("Index");
-            }
-            
+            var email = CurrentEmail();
+            return View(massRepo.GetMessege(email).OrderByDescending(m => m.id).ToList());
         }
+
         [HttpGet]
         public ActionResult Details(int id)
         {
-            return View(massRepo.Get(id));
+            var m = GetVisible(id, true);
+            if (m == null) return HttpNotFound();
+            return View(m);
         }
+
         [HttpGet]
         public ActionResult Delete(int id)
         {
-            return View(massRepo.Get(id));
+            var m = GetVisible(id, true);
+            if (m == null) return HttpNotFound();
+            return View(m);
         }
-        [HttpPost,ActionName("Delete")]
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
         public ActionResult confirmDelete(int id)
         {
+            if (GetVisible(id, true) == null) return HttpNotFound();
             try
             {
                 massRepo.Delete(id);
+                TempData["success"] = "Message deleted.";
                 return RedirectToAction("ViewEmail");
             }
-            catch
+            catch (Exception)
             {
-                return RedirectToAction("Delete");
+                TempData["error"] = "Could not delete the message.";
+                return RedirectToAction("Delete", new { id = id });
             }
         }
+
         [HttpGet]
         public ActionResult Reply(int id)
         {
-            return View(massRepo.Get(id));
+            var original = GetVisible(id, true);
+            if (original == null) return HttpNotFound();
+
+            var subject = original.Subject ?? "";
+            if (!subject.StartsWith("Re:", StringComparison.OrdinalIgnoreCase))
+            {
+                subject = "Re: " + subject;
+            }
+            if (subject.Length > 50) subject = subject.Substring(0, 50);
+
+            return View(new Messege { ToUser = original.FromUser, Subject = subject });
         }
+
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Reply(Messege messege)
         {
-            try
-            {
-                massRepo.Insert(messege);
-                return RedirectToAction("ViewEmail");
-            }
-            catch
-            {
-                return RedirectToAction("Reply");
-            }
-            
+            return Send(messege, "Reply", "ViewEmail");
         }
+
         [HttpGet]
         public ActionResult SentEmail()
         {
-            string email = Session["Email"].ToString();
-            return View(massRepo.GetMessegeset(email));
+            var email = CurrentEmail();
+            return View(massRepo.GetMessegeset(email).OrderByDescending(m => m.id).ToList());
         }
+
+        [HttpGet]
         public ActionResult DetailsSent(int id)
         {
-            return View(massRepo.Get(id));
+            var m = GetVisible(id, false);
+            if (m == null) return HttpNotFound();
+            return View(m);
         }
+
         [HttpGet]
         public ActionResult DeleteSent(int id)
         {
-            return View(massRepo.Get(id));
+            var m = GetVisible(id, false);
+            if (m == null) return HttpNotFound();
+            return View(m);
         }
-        [HttpPost,ActionName("DeleteSent")]
+
+        [HttpPost, ActionName("DeleteSent")]
+        [ValidateAntiForgeryToken]
         public ActionResult DeleteSents(int id)
         {
+            if (GetVisible(id, false) == null) return HttpNotFound();
             try
             {
                 massRepo.Delete(id);
+                TempData["success"] = "Message deleted.";
                 return RedirectToAction("SentEmail");
             }
-            catch
+            catch (Exception)
             {
-                return RedirectToAction("DeleteSent");
+                TempData["error"] = "Could not delete the message.";
+                return RedirectToAction("DeleteSent", new { id = id });
+            }
+        }
+
+        private ActionResult Send(Messege messege, string viewName, string successAction)
+        {
+            KeepOnly("ToUser", "Subject", "Body");
+            if (!ModelState.IsValid)
+            {
+                return View(viewName, messege);
+            }
+
+            try
+            {
+                messege.id = 0;
+                messege.FromUser = CurrentEmail();   // never trust a sender sent by the browser
+                messege.ToUser = messege.ToUser.Trim();
+                massRepo.Insert(messege);
+
+                TempData["success"] = "Message sent.";
+                return RedirectToAction(successAction);
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError("", "Could not send the message. Please try again.");
+                return View(viewName, messege);
             }
         }
     }

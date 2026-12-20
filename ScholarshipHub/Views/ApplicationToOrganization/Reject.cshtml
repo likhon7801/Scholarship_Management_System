@@ -1,65 +1,25 @@
 ﻿@model ScholarshipHub.Models.ApplicationsToOrganization
-
 @{
-    Layout = null;
+    ViewBag.Title = "Reject application";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Reject</title>
-</head>
-<body>
-    <h3>Are you sure you want to Reject this?</h3>
-    <div>
-        <h4>Applications To Organization</h4>
-        <hr />
-        <dl class="dl-horizontal">
-            <dt>
-                @Html.DisplayNameFor(model => model.OrganizationOffer.title)
-            </dt>
-
-            <dd>
-                @Html.DisplayFor(model => model.OrganizationOffer.title)
-            </dd>
-
-            <dt>
-                @Html.DisplayNameFor(model => model.Student.Name)
-            </dt>
-
-            <dd>
-                @Html.DisplayFor(model => model.Student.Name)
-            </dd>
-            <dt>
-                @Html.DisplayNameFor(model => model.Motivation)
-            </dt>
-
-            <dd>
-                @Html.DisplayFor(model => model.Motivation)
-            </dd>
-
-            <dt>
-                @Html.DisplayNameFor(model => model.StudentBio)
-            </dt>
-
-            <dd>
-                @Html.DisplayFor(model => model.StudentBio)
-            </dd>
-
-                   
-
-        </dl>
-    
-        @using (Html.BeginForm()) {
-            @Html.AntiForgeryToken()
-    
-            <div class="form-actions no-color">
-                <input type="submit" value="Reject" class="btn btn-default" /> |
-                @Html.ActionLink("Back to List", "StudentApplication")
-            </div>
-        }
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="card border-danger">
+        <div class="card-header py-3 text-danger"><i class="bi bi-x-circle me-2"></i>Reject application</div>
+        <div class="card-body p-4">
+            <dl class="row detail-list">
+                <dt class="col-sm-4">Student</dt><dd class="col-sm-8">@Model.Student.Name</dd>
+                <dt class="col-sm-4">Scholarship</dt><dd class="col-sm-8">@Model.OrganizationOffer.title</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.Motivation)</dt><dd class="col-sm-8">@Model.Motivation</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.StudentBio)</dt><dd class="col-sm-8">@Model.StudentBio</dd>
+            </dl>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger"><i class="bi bi-x-circle me-1"></i>Reject</button>
+        <a class="btn btn-outline-secondary" href="@Url.Action("StudentApplication")">Back to list</a>
     </div>
-</body>
-</html>
+}
+        </div>
+    </div>
+</div></div>

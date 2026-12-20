@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Scholarship Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/site.css")" rel="stylesheet" />
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card @ViewBag.CardClass">
+            <div class="text-center text-white mb-4">
+                <i class="bi bi-mortarboard-fill display-5"></i>
+                <h1 class="h3 fw-bold mt-2 mb-0">Scholarship Hub</h1>
+            </div>
+            @Html.Partial("_Alerts")
+            @RenderBody()
+        </div>
+    </div>
+
+    @Html.Partial("_Scripts")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

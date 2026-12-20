@@ -1,69 +1,42 @@
 ﻿@model ScholarshipHub.Models.Organisation
-
 @{
-    Layout = null;
+    ViewBag.Title = "Update attachments";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Attachment</title>
-</head>
-<body>
-    <center>
-        @using (Html.BeginForm("Attachment", "Organisation", FormMethod.Post, new { enctype = "multipart/form-data" }))
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header py-3"><i class="bi bi-paperclip me-2"></i>Update attachments</div>
+            <div class="card-body p-4">
+@using (Html.BeginForm("Attachment", "Organisation", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "mb-3" })
+    <div class="row g-3">
+    <div class="col-md-12">
+        <label class="form-label" for="ApprovalFile">Government approval (PDF or Word, max 5 MB)</label>
+        <input type="file" class="form-control" id="ApprovalFile" name="ApprovalFile" accept=".pdf,.doc,.docx" />
+        @if (!string.IsNullOrEmpty(Model.ApprovalPath))
         {
-            @Html.AntiForgeryToken()
-
-            <div class="form-horizontal">
-                <h4>Organisation</h4>
-                <hr />
-                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                @Html.HiddenFor(model => model.id)
-
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.ApprovalPath, htmlAttributes: new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        <input type="file" name="ApprovalFile" />
-                        @Html.ValidationMessageFor(model => model.ApprovalPath, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Information, htmlAttributes: new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        <input type="file" name="InformationFile" />
-                        @Html.ValidationMessageFor(model => model.Information, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-                <input type="hidden" name="Password" value="@Model.Password" />
-                <input type="hidden" name="Name" value="@Model.Name" />
-                <input type="hidden" name="Username" value="@Model.Username" />
-                <input type="hidden" name="Email" value="@Model.Email" />
-                <input type="hidden" name="Contact" value="@Model.Contact" />
-                <input type="hidden" name="City" value="@Model.City" />
-                <input type="hidden" name="Postal" value="@Model.Postal" />
-                <input type="hidden" name="AddressLine" value="@Model.AddressLine" />
-                <input type="hidden" name="Country" value="@Model.Country" />
-                <input type="hidden" name="Description" value="@Model.Description" />
-
-
-
-                <div class="form-group">
-                    <div class="col-md-offset-2 col-md-10">
-                        <input type="submit" value="Save" class="btn btn-default" />
-                    </div>
-                </div>
-            </div>
+            <div class="form-text">Current: <a href="@Url.Content("~/Organization/Approval/" + Model.ApprovalPath)" target="_blank" rel="noopener">view file</a>. Leave empty to keep it.</div>
         }
-
-        <div>
-            @Html.ActionLink("Back to Profile", "Profile")
+        @Html.ValidationMessage("ApprovalFile", "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-12">
+        <label class="form-label" for="InformationFile">Background information (PDF or Word, max 5 MB)</label>
+        <input type="file" class="form-control" id="InformationFile" name="InformationFile" accept=".pdf,.doc,.docx" />
+        @if (!string.IsNullOrEmpty(Model.Information))
+        {
+            <div class="form-text">Current: <a href="@Url.Content("~/Organization/Information/" + Model.Information)" target="_blank" rel="noopener">view file</a>. Leave empty to keep it.</div>
+        }
+        @Html.ValidationMessage("InformationFile", "", new { @class = "text-danger small" })
+    </div>
+    </div>
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-upload me-1"></i>Upload</button>
+            <a href="@Url.Action("Profile")" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+}
+            </div>
         </div>
-        <h5>@TempData["error"]</h5>
-    </center>
-</body>
-</html>
+    </div>
+</div>

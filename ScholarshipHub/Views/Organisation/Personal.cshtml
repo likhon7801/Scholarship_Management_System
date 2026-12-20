@@ -1,86 +1,44 @@
 ﻿@model ScholarshipHub.Models.Organisation
-
 @{
-    Layout = null;
+    ViewBag.Title = "Edit personal information";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Personal</title>
-</head>
-<body>
-    <center>
-        @using (Html.BeginForm())
-        {
-            @Html.AntiForgeryToken()
-
-        <div class="form-horizontal">
-            <h4>Organisation Pesonal InforMation Update</h4>
-            <hr />
-            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-            @Html.HiddenFor(model => model.id)
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
-                </div>
-            </div>
-
-
-
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
-                </div>
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Contact, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.Contact, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.Contact, "", new { @class = "text-danger" })
-                </div>
-            </div>
-            <div class="form-group">
-                @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
-                </div>
-            </div>
-            <input type="hidden" name="Password" value="@Model.Password" />
-            <input type="hidden" name="City" value="@Model.City" />
-            <input type="hidden" name="Postal" value="@Model.Postal" />
-            <input type="hidden" name="AddressLine" value="@Model.AddressLine" />
-            <input type="hidden" name="Country" value="@Model.Country" />
-            <input type="hidden" name="ApprovalPath" value="@Model.ApprovalPath" />
-
-            <input type="hidden" name="Information" value="@Model.Information" />
-            <input type="hidden" name="Username" value="@Model.Username" />
-
-
-
-            <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Save" class="btn btn-default" />
-                </div>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header py-3"><i class="bi bi-person-vcard me-2"></i>Edit personal information</div>
+            <div class="card-body p-4">
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "mb-3" })
+    <div class="row g-3">
+    <div class="col-md-12">
+        @Html.LabelFor(m => m.Name, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control", maxlength = 50 })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-6">
+        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", maxlength = 50, type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-6">
+        @Html.LabelFor(m => m.Contact, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Contact, new { @class = "form-control", maxlength = 16, type = "tel" })
+        @Html.ValidationMessageFor(m => m.Contact, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-12">
+        @Html.LabelFor(m => m.Description, new { @class = "form-label" })
+        @Html.TextAreaFor(m => m.Description, new { @class = "form-control", maxlength = 2000, rows = 4 })
+        @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger small" })
+    </div>
+    </div>
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Save</button>
+            <a href="@Url.Action("Profile")" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+}
             </div>
         </div>
-        }
-
-        <div>
-            @Html.ActionLink("Back to Profile", "Index")
-        </div>
-        <h5>@TempData["error"]</h5>
-</body>
-
-</center>
-</html>
+    </div>
+</div>

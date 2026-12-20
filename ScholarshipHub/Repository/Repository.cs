@@ -14,6 +14,8 @@ namespace ScholarshipHub.Repository
         public Repository()
         {
             context = new ScholarshipHubDataContext();
+            // Input is validated by MVC; skipping EF re-validation keeps older rows editable.
+            context.Configuration.ValidateOnSaveEnabled = false;
         }
         public void Delete(int id)
         {

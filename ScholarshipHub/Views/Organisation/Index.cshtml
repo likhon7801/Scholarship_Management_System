@@ -1,49 +1,58 @@
-﻿
-<!DOCTYPE html>
-<html>
-<title>
-    organization home
-</title>
-<style>
-    .topnav {
-        background-color: #333;
-        overflow: hidden;
-    }
-
-        /* Style the links inside the navigation bar */
-        .topnav a {
-            float: left;
-            color: #f2f2f2;
-            text-align: center;
-            padding: 14px 16px;
-            text-decoration: none;
-            font-size: 17px;
-        }
-
-            /* Change the color of links on hover */
-            .topnav a:hover {
-                background-color: #ddd;
-                color: black;
-            }
-
-            /* Add a color to the active/current link */
-            .topnav a.active {
-                background-color: #4CAF50;
-                color: white;
-            }
-</style>
-<body>
-    <h1>Welcome Home! @{@Session["Name"]}</h1>
-    <div class="topnav">
-        @Html.ActionLink("Profile", "Profile")
-        @Html.ActionLink("Offer Scholarship", "Offer", "OrganisationOffer")
-        @Html.ActionLink("Offer List", "Offerlist", "OrganisationOffer")
-        @Html.ActionLink("Student Application", "StudentApplication","ApplicationToOrganization")
-        @Html.ActionLink("Contact", "Index","OrganizationMassage")
-        @Html.ActionLink("Logout", "Logout", "Logout")
+﻿@model ScholarshipHub.Models.Organisation
+@{
+    ViewBag.Title = "Dashboard";
+}
+<h1 class="page-title h3">Welcome, @Model.Name</h1>
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card h-100"><div class="card-body p-4 text-center">
+            <div class="display-6">@ViewBag.OfferCount</div>
+            <div class="text-muted">Scholarship offers</div>
+            <a class="stretched-link" href="@Url.Action("Offerlist", "OrganisationOffer")" aria-label="My offers"></a>
+        </div></div>
     </div>
-</body>
-</html>
-
-
-
+    <div class="col-md-4">
+        <div class="card stat-card h-100"><div class="card-body p-4 text-center">
+            <div class="display-6">@ViewBag.PendingCount</div>
+            <div class="text-muted">Pending applications</div>
+            <a class="stretched-link" href="@Url.Action("StudentApplication", "ApplicationToOrganization")" aria-label="Pending applications"></a>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card h-100"><div class="card-body p-4 text-center">
+            <div class="display-6">@ViewBag.ApprovedCount</div>
+            <div class="text-muted">Approved students</div>
+            <a class="stretched-link" href="@Url.Action("Approvelist", "ApplicationToOrganization")" aria-label="Approved students"></a>
+        </div></div>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100"><div class="card-body text-center p-4">
+            <i class="bi bi-plus-circle display-6 text-primary"></i>
+            <h2 class="h6 mt-3">Offer a scholarship</h2>
+            <a class="btn btn-primary btn-sm" href="@Url.Action("Offer", "OrganisationOffer")">Create offer</a>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100"><div class="card-body text-center p-4">
+            <i class="bi bi-people display-6 text-primary"></i>
+            <h2 class="h6 mt-3">Review applications</h2>
+            <a class="btn btn-primary btn-sm" href="@Url.Action("StudentApplication", "ApplicationToOrganization")">Open</a>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100"><div class="card-body text-center p-4">
+            <i class="bi bi-envelope display-6 text-primary"></i>
+            <h2 class="h6 mt-3">Messages</h2>
+            <a class="btn btn-primary btn-sm" href="@Url.Action("Index", "OrganizationMassage")">Open</a>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100"><div class="card-body text-center p-4">
+            <i class="bi bi-person-circle display-6 text-primary"></i>
+            <h2 class="h6 mt-3">Your profile</h2>
+            <a class="btn btn-primary btn-sm" href="@Url.Action("Profile", "Organisation")">View profile</a>
+        </div></div>
+    </div>
+</div>

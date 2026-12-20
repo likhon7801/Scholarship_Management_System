@@ -1,96 +1,29 @@
 ﻿@model ScholarshipHub.Models.OrganizationOffer
-
 @{
-    Layout = null;
+    ViewBag.Title = "Delete offer";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Delete</title>
-</head>
-<body>
-    <h3>Are you sure you want to delete this?</h3>
-    <div>
-        <h4>OrganizationOffer</h4>
-        <hr />
-        <dl class="dl-horizontal">
-            <dt>
-                @Html.DisplayNameFor(model => model.title)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.title)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.degree)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.degree)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.startdate)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.startdate)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.deadline)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.deadline)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.percentage)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.percentage)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.universityName)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.universityName)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.totalseat)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.totalseat)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.Organisation.Name)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.Organisation.Name)
-            </dd>
-    
-        </dl>
-    
-        @using (Html.BeginForm()) {
-            @Html.AntiForgeryToken()
-    
-            <div class="form-actions no-color">
-                <input type="submit" value="Delete" class="btn btn-default" /> |
-                @Html.ActionLink("Back to List", "Offerlist")
-            </div>
-        }
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="card border-danger">
+        <div class="card-header py-3 text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Delete this offer?</div>
+        <div class="card-body p-4">
+            <p class="text-muted">This action cannot be undone.</p>
+            <dl class="row detail-list">
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.title)</dt><dd class="col-sm-8">@Model.title</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.degree)</dt><dd class="col-sm-8">@Model.degree</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.startdate)</dt><dd class="col-sm-8">@Model.startdate</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.deadline)</dt><dd class="col-sm-8">@Model.deadline</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.percentage)</dt><dd class="col-sm-8">@Model.percentage</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.universityName)</dt><dd class="col-sm-8">@Model.universityName</dd>
+                <dt class="col-sm-4">Seats left</dt><dd class="col-sm-8">@Model.totalseat</dd>
+            </dl>
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Delete</button>
+        <a class="btn btn-outline-secondary" href="@Url.Action("Offerlist")">Cancel</a>
     </div>
-</body>
-</html>
+}
+        </div>
+    </div>
+</div></div>

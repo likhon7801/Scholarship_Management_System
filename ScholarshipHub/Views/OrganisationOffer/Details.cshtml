@@ -1,90 +1,24 @@
 ﻿@model ScholarshipHub.Models.OrganizationOffer
-
 @{
-    Layout = null;
+    ViewBag.Title = "Offer details";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Details</title>
-</head>
-<body>
-    <div>
-        <h4>OrganizationOffer</h4>
-        <hr />
-        <dl class="dl-horizontal">
-            <dt>
-                @Html.DisplayNameFor(model => model.title)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.title)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.degree)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.degree)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.startdate)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.startdate)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.deadline)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.deadline)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.percentage)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.percentage)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.universityName)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.universityName)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.totalseat)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.totalseat)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.Organisation.Name)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.Organisation.Name)
-            </dd>
-    
-        </dl>
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="card">
+        <div class="card-header py-3"><i class="bi bi-award me-2"></i>@Model.title</div>
+        <div class="card-body p-4">
+            <dl class="row detail-list mb-0">
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.title)</dt><dd class="col-sm-8">@Model.title</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.degree)</dt><dd class="col-sm-8">@Model.degree</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.startdate)</dt><dd class="col-sm-8">@Model.startdate</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.deadline)</dt><dd class="col-sm-8">@Model.deadline</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.percentage)</dt><dd class="col-sm-8">@Model.percentage</dd>
+                <dt class="col-sm-4">@Html.DisplayNameFor(m => m.universityName)</dt><dd class="col-sm-8">@Model.universityName</dd>
+                <dt class="col-sm-4">Seats left</dt><dd class="col-sm-8">@Model.totalseat</dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-transparent border-0 px-4 pb-4 d-flex gap-2">
+            <a class="btn btn-primary" href="@Url.Action("Edit", new { id = Model.id })"><i class="bi bi-pencil me-1"></i>Edit</a>
+            <a class="btn btn-outline-secondary" href="@Url.Action("Offerlist")">Back to list</a>
+        </div>
     </div>
-    <p>
-        @Html.ActionLink("Edit", "Edit", new { id = Model.id }) |
-        @Html.ActionLink("Back to List", "Offerlist")
-    </p>
-</body>
-</html>
+</div></div>

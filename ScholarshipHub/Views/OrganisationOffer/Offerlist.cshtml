@@ -1,75 +1,51 @@
 ﻿@model IEnumerable<ScholarshipHub.Models.OrganizationOffer>
-
 @{
-    Layout = null;
+    ViewBag.Title = "My offers";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Offerlist</title>
-</head>
-<body>
-    <center>
-        <br/>
-        <table class="table" border="2">
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.title)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.degree)
-                </th>
-                
-                <th>
-                    @Html.DisplayNameFor(model => model.percentage)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.universityName)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.totalseat)
-                </th>
-                <th>
-                    @Html.DisplayNameFor(model => model.Organisation.Name)
-                </th>
-                <th></th>
-            </tr>
-
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-title h3 mb-0">My scholarship offers</h1>
+    <a class="btn btn-primary" href="@Url.Action("Offer")"><i class="bi bi-plus-lg me-1"></i>New offer</a>
+</div>
+@if (!Model.Any())
+{
+    <div class="card"><div class="card-body text-center p-5 text-muted">
+        <i class="bi bi-inbox display-5"></i>
+        <p class="mt-3 mb-0">You have not created any offers yet.</p>
+    </div></div>
+}
+else
+{
+    <div class="card"><div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(m => m.title)</th>
+                    <th>@Html.DisplayNameFor(m => m.degree)</th>
+                    <th>@Html.DisplayNameFor(m => m.percentage)</th>
+                    <th>@Html.DisplayNameFor(m => m.universityName)</th>
+                    <th>Seats left</th>
+                    <th>@Html.DisplayNameFor(m => m.deadline)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.title)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.degree)
-                    </td>
-                   
-                    <td>
-                        @Html.DisplayFor(modelItem => item.percentage)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.universityName)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.totalseat)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Organisation.Name)
-                    </td>
-                    <td>
-                        @Html.ActionLink("Edit", "Edit", new { id = item.id }) |
-                        @Html.ActionLink("Details", "Details", new { id = item.id }) |
-                        @Html.ActionLink("Delete", "Delete", new { id = item.id })
+                    <td class="fw-semibold">@item.title</td>
+                    <td>@item.degree</td>
+                    <td><span class="badge text-bg-primary">@item.percentage</span></td>
+                    <td>@item.universityName</td>
+                    <td>@item.totalseat</td>
+                    <td>@item.deadline</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Details", new { id = item.id })" title="Details"><i class="bi bi-eye"></i></a>
+                        <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Edit", new { id = item.id })" title="Edit"><i class="bi bi-pencil"></i></a>
+                        <a class="btn btn-sm btn-outline-danger" href="@Url.Action("Delete", new { id = item.id })" title="Delete"><i class="bi bi-trash"></i></a>
                     </td>
                 </tr>
             }
-
+            </tbody>
         </table>
-        @Html.ActionLink("Back", "Index") 
-    </center>
-</body>
-</html>
+    </div></div>
+}

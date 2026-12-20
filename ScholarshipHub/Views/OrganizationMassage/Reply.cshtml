@@ -1,83 +1,39 @@
-﻿
+﻿@model ScholarshipHub.Models.Messege
 @{
-    Layout = null;
+    ViewBag.Title = "Reply";
 }
-
-<!DOCTYPE html>
-
-
-@{
-    Layout = null;
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="card">
+        <div class="card-header py-3"><i class="bi bi-reply me-2"></i>Reply</div>
+        <div class="card-body p-4">
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "mb-3" })
+    <div class="mb-3">
+        <label class="form-label">From</label>
+        <input type="text" class="form-control" value="@Session["Email"]" readonly />
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ToUser, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.ToUser, new { @class = "form-control", type = "email", maxlength = 50, placeholder = "recipient@example.com" })
+        @Html.ValidationMessageFor(m => m.ToUser, "", new { @class = "text-danger small" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Subject, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Subject, new { @class = "form-control", maxlength = 50 })
+        @Html.ValidationMessageFor(m => m.Subject, "", new { @class = "text-danger small" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Body, "Message", new { @class = "form-label" })
+        @Html.TextAreaFor(m => m.Body, new { @class = "form-control", rows = 8, maxlength = 4000 })
+        @Html.ValidationMessageFor(m => m.Body, "", new { @class = "text-danger small" })
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-send me-1"></i>Send</button>
+        <a class="btn btn-outline-secondary" href="@Url.Action("Index")">Cancel</a>
+    </div>
 }
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>compose page</title>
-
-</head>
-<body>
-    <center>
-        <p>
-            Date:
-            <script>document.write(new Date().toLocaleDateString());</script>
-        </p>
-        <h1>COMPOSE</h1>
-        <form method="post" enctype="multipart/form-data">
-
-            <table border="1" height="300" width="300">
-
-
-                <tr>
-                    <td>From:</td>
-                    <td>
-                        <input type="text" name="FromUser" value="@Session["Email"] ">
-                    </td>
-
-
-                </tr>
-                <td>TO :</td>
-                <td>
-                    <input type="text" name="ToUser" value="@Model.FromUser" />
-                </td>
-
-                </tr>
-                <tr>
-                    <td>Subject :</td>
-                    <td><input type="text" name="Subject"></td>
-
-                </tr>
-                <tr>
-                    <td>  Email Body :</td>
-
-                    <td>
-                        <textarea name="Body"></textarea>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td colspan="2">
-                        <center>
-                            <input type="submit" name="submit" value="Sent">
-                        </center>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2">
-
-                        <center>
-                            <b>
-
-                                @Html.ActionLink("Back", "ViewEmail")
-                            </b>
-                        </center>
-                    </td>
-                </tr>
-            </table>
-        </form>
-        <h5>@TempData["error"]</h5>
-    </center>
-
-
-</body>
-</html>
+        </div>
+    </div>
+</div></div>

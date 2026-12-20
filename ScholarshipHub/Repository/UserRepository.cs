@@ -16,7 +16,12 @@ namespace ScholarshipHub.Repository
 
         public User GetUser(User user)
         {
-            return base.context.Set<User>().SingleOrDefault(u => u.Username == user.Username && u.Password == user.Password);
+            return base.context.Set<User>().FirstOrDefault(u => u.Username == user.Username && u.Password == user.Password);
+        }
+
+        public bool UsernameExists(string username)
+        {
+            return base.context.Set<User>().Any(u => u.Username == username);
         }
     }
 }

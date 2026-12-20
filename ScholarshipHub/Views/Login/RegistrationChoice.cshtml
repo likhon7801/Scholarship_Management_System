@@ -1,29 +1,23 @@
-﻿@model ScholarshipHub.Models.User
-
-@{
-    Layout = null;
+﻿@{
+    ViewBag.Title = "Create an account";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>RegistrationChoice</title>
-</head>
-<body>
-    <div>
-        <h4>Scholarship Hub</h4>
-        <hr />
-        <div>
-            @Html.ActionLink("Register As an University", "Create","University")
+<div class="card">
+    <div class="card-body p-4">
+        <h2 class="h4 fw-bold mb-1">Create an account</h2>
+        <p class="text-muted mb-4">Choose how you want to use Scholarship Hub.</p>
+        <div class="d-grid gap-3">
+            <a class="btn btn-outline-primary text-start p-3" href="@Url.Action("Create", "University")">
+                <i class="bi bi-bank me-2"></i><strong>University</strong><br /><small class="text-muted">Publish scholarship offers for students.</small>
+            </a>
+            <a class="btn btn-outline-primary text-start p-3" href="@Url.Action("OrganizationRegistration", "Registration")">
+                <i class="bi bi-building me-2"></i><strong>Organisation</strong><br /><small class="text-muted">Sponsor scholarships and review applications.</small>
+            </a>
+            <div class="btn btn-outline-secondary text-start p-3 disabled" aria-disabled="true">
+                <i class="bi bi-person me-2"></i><strong>Student</strong> <span class="badge text-bg-secondary ms-1">Coming soon</span><br /><small>Student registration is not available yet.</small>
+            </div>
         </div>
-        <div>
-            @Html.ActionLink("Register As an Organisation", "OrganizationRegistration","Registration")
-        </div>
-        <div>
-            @Html.ActionLink("Register As a Student", "Create","Student")
-        </div>
+        <hr class="my-4" />
+        <p class="text-center mb-0">Already have an account? @Html.ActionLink("Log in", "Login")</p>
     </div>
-</body>
-</html>
+</div>

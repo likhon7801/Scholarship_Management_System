@@ -11,5 +11,6 @@ namespace ScholarshipHub.Interfaces
     {
          int Get(User user);
         User GetUser(User user);
+        bool UsernameExists(string username);
     }
 }

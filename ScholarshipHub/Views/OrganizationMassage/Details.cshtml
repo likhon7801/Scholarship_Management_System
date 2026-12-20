@@ -1,60 +1,22 @@
 ﻿@model ScholarshipHub.Models.Messege
-
 @{
-    Layout = null;
+    ViewBag.Title = "Message";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Details</title>
-</head>
-<body>
-    <div>
-        <h4>Messege</h4>
-        <hr />
-        <dl class="dl-horizontal">
-            <dt>
-                @Html.DisplayNameFor(model => model.FromUser)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.FromUser)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.ToUser)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.ToUser)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.Subject)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.Subject)
-            </dd>
-    
-            <dt>
-                @Html.DisplayNameFor(model => model.Body)
-            </dt>
-    
-            <dd>
-                @Html.DisplayFor(model => model.Body)
-            </dd>
-    
-            
-    
-        </dl>
+<div class="row justify-content-center"><div class="col-lg-8">
+    <div class="card">
+        <div class="card-header py-3"><i class="bi bi-envelope-open me-2"></i>@Model.Subject</div>
+        <div class="card-body p-4">
+            <dl class="row detail-list">
+                <dt class="col-sm-2">From</dt><dd class="col-sm-10">@Model.FromUser</dd>
+                <dt class="col-sm-2">To</dt><dd class="col-sm-10">@Model.ToUser</dd>
+            </dl>
+            <hr />
+            <div style="white-space: pre-wrap">@Model.Body</div>
+        </div>
+        <div class="card-footer bg-transparent border-0 px-4 pb-4 d-flex gap-2">
+            <a class="btn btn-primary" href="@Url.Action("Reply", new { id = Model.id })"><i class="bi bi-reply me-1"></i>Reply</a>
+            <a class="btn btn-outline-danger" href="@Url.Action("Delete", new { id = Model.id })"><i class="bi bi-trash me-1"></i>Delete</a>
+            <a class="btn btn-outline-secondary" href="@Url.Action("ViewEmail")">Back</a>
+        </div>
     </div>
-    <p>
-      
-        @Html.ActionLink("Back to List", "ViewEmail")
-    </p>
-</body>
-</html>
+</div></div>

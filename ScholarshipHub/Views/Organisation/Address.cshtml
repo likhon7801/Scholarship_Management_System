@@ -1,122 +1,44 @@
 ﻿@model ScholarshipHub.Models.Organisation
-
 @{
-    Layout = null;
+    ViewBag.Title = "Edit address";
 }
-
-<!DOCTYPE html>
-
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Address</title>
-</head>
-<body>
-    <center>
-    @using (Html.BeginForm())
-    {
-        @Html.AntiForgeryToken()
-
-        <div class="form-horizontal">
-            <h4>Organisation</h4>
-            <hr />
-            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-            @Html.HiddenFor(model => model.id)
-
-
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.AddressLine, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.AddressLine, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.AddressLine, "", new { @class = "text-danger" })
-                </div>
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.City, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
-                </div>
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Postal, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EditorFor(model => model.Postal, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.Postal, "", new { @class = "text-danger" })
-                </div>
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Country, htmlAttributes: new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @{
-                        List<SelectListItem> listItems = new List<SelectListItem>();
-                        listItems.Add(new SelectListItem
-                        {
-                            Text = "Bangladesh",
-                            Value = "Bangladesh",
-                            Selected = true
-                        });
-                        listItems.Add(new SelectListItem
-                        {
-                            Text = "India",
-                            Value = "India",
-
-                        });
-                        listItems.Add(new SelectListItem
-                        {
-                            Text = " United States",
-                            Value = " United States",
-                        });
-                        listItems.Add(new SelectListItem
-                        {
-                            Text = " Indonesia",
-                            Value = " Indonesia",
-                        });
-                        listItems.Add(new SelectListItem
-                        {
-                            Text = "Pakistan",
-                            Value = "Pakistan",
-                        });
-                        listItems.Add(new SelectListItem
-                        {
-                            Text = "China",
-                            Value = "China",
-                        });
-                    }
-
-                    @Html.DropDownListFor(model => model.Country, listItems, " Select A Country")
-                </div>
-            </div>
-
-
-
-            <input type="hidden" name="Password" value="@Model.Password" />
-            <input type="hidden" name="Name" value="@Model.Name" />
-            <input type="hidden" name="Username" value="@Model.Username" />
-            <input type="hidden" name="Email" value="@Model.Email" />
-            <input type="hidden" name="Contact" value="@Model.Contact" />
-            <input type="hidden" name="ApprovalPath" value="@Model.ApprovalPath" />
-
-            <input type="hidden" name="Information" value="@Model.Information" />
-            <input type="hidden" name="Description" value="@Model.Description" />
-
-
-            <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Save" class="btn btn-default" />
-                </div>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header py-3"><i class="bi bi-geo-alt me-2"></i>Edit address</div>
+            <div class="card-body p-4">
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "mb-3" })
+    <div class="row g-3">
+    <div class="col-md-12">
+        @Html.LabelFor(m => m.AddressLine, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.AddressLine, new { @class = "form-control", maxlength = 50 })
+        @Html.ValidationMessageFor(m => m.AddressLine, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-4">
+        @Html.LabelFor(m => m.City, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.City, new { @class = "form-control", maxlength = 50 })
+        @Html.ValidationMessageFor(m => m.City, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-4">
+        @Html.LabelFor(m => m.Postal, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Postal, new { @class = "form-control", maxlength = 10 })
+        @Html.ValidationMessageFor(m => m.Postal, "", new { @class = "text-danger small" })
+    </div>
+    <div class="col-md-4">
+        @Html.LabelFor(m => m.Country, new { @class = "form-label" })
+        @Html.DropDownListFor(m => m.Country, new SelectList(new[] { "Bangladesh", "India", "Pakistan", "China", "Indonesia", "United States", "United Kingdom", "Canada", "Australia" }, Model.Country), "-- Select --", new { @class = "form-select" })
+        @Html.ValidationMessageFor(m => m.Country, "", new { @class = "text-danger small" })
+    </div>
+    </div>
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Save</button>
+            <a href="@Url.Action("Profile")" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+}
             </div>
         </div>
-    }
-
-    <div>
-        @Html.ActionLink("Back to Profile", "Profile")
     </div>
-    <h5>@TempData["error"]</h5>
-</body>
-</center>
-</html>
+</div>
